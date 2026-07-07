@@ -9,7 +9,7 @@
 # Usage: ./setup-dev-environment.sh [--help] [--skip-docker] [--skip-vcpkg]
 ################################################################################
 
-set -e
+set -euo pipefail
 
 # Color codes for output
 RED='\033[0;31m'

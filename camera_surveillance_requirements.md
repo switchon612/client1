@@ -335,6 +335,12 @@ camera-surveillance/
 │   ├── usage_guide.md
 │   └── api_reference.md
 └── README.md
+│
+│── agents/
+│   ├── skills
+│   ├── scripts
+│   ├── references
+└── backlogs
 ```
 
 ---

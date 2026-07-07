@@ -21,12 +21,15 @@
   - vcpkg 설치
   - 프로젝트 디렉토리 구조 생성
 
-### 2. **Local Setup Script** (``setup-dev-environment.sh``)
+### 2. **Local Setup Script**
 - **목적**: 로컬 개발 환경 자동 구성
 - **사용 방식**: 터미널에서 스크립트 직접 실행
 - **포함 내용**: Copilot Setup Steps과 동일한 구성 + 추가 검증
+- OS에 맞는 스크립트를 선택하세요:
+  - Ubuntu/Debian: ``setup-dev-environment.sh`` (apt-get 기반)
+  - macOS: ``setup-dev-environment-macos.sh`` (Homebrew 기반)
 
-#### 사용 방법:
+#### 사용 방법 (Ubuntu/Debian):
 ```bash
 # 기본 실행
 ./setup-dev-environment.sh
@@ -41,13 +44,28 @@
 ./setup-dev-environment.sh --help
 ```
 
+#### 사용 방법 (macOS):
+```bash
+# 기본 실행 (Homebrew가 없으면 자동 설치)
+./setup-dev-environment-macos.sh
+
+# Docker Desktop 설치 건너뛰기
+./setup-dev-environment-macos.sh --skip-docker
+
+# vcpkg 설치 건너뛰기
+./setup-dev-environment-macos.sh --skip-vcpkg
+
+# 도움말 보기
+./setup-dev-environment-macos.sh --help
+```
+
+> **참고**: macOS에서는 Valgrind를 사용할 수 없습니다(Apple Silicon 미지원). 대신 `leaks`, Xcode Instruments, 또는 `-fsanitize=address,undefined` 컴파일 옵션을 사용하세요. GDB도 macOS에서 프로세스에 attach하려면 별도의 코드 서명이 필요합니다.
+
 ### 3. **VS Code 설정** (``.vscode/``)
 
-#### 3.1 Settings (``settings.json``)
-- C++17/C++20 표준 설정
-- 컴파일러 경로 설정 (g++)
-- 헤더 파일 포함 경로 설정
-- Qt5/OpenCV 라이브러리 경로 설정
+#### 3.1 Settings (``settings.json`` / ``c_cpp_properties.json``)
+- 플랫폼별(Mac/Linux) 컴파일러 경로 및 헤더 포함 경로는 ``c_cpp_properties.json``에서 관리 (VS Code C/C++ 확장이 OS에 맞는 구성을 자동 선택)
+- Qt5/OpenCV 라이브러리 경로 설정 (Mac: Homebrew 경로, Linux: apt 경로)
 - CMake 설정
 - 자동 포맷팅 설정 (clang-format)
 

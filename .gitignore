@@ -1,0 +1,20 @@
+# Build output (out-of-source CMake build per camera_surveillance_requirements.md §4.4)
+build/
+CMakeCache.txt
+CMakeFiles/
+CTestTestfile.cmake
+cmake_install.cmake
+
+# vcpkg local install
+vcpkg_installed/
+
+# Compiled artifacts
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+
+# OS/editor cruft
+.DS_Store

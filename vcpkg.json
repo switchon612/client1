@@ -1,0 +1,10 @@
+{
+  "name": "camera-surveillance",
+  "version": "0.1.0",
+  "dependencies": [
+    "qt5-base",
+    "opencv4",
+    "ffmpeg",
+    "gtest"
+  ]
+}
