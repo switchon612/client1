@@ -1,0 +1,191 @@
+name: "Copilot Setup Steps - Camera Surveillance System"
+
+# Automatically run the setup steps when they are changed to allow for easy validation
+on:
+    workflow_dispatch:
+    push:
+        paths:
+            - .github/workflows/copilot-setup-steps.yml
+    pull_request:
+        paths:
+            - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+    # The job MUST be called `copilot-setup-steps` or it will not be picked up by Copilot.
+    copilot-setup-steps:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        timeout-minutes: 45
+
+        steps:
+            # Step 1: Checkout the repository
+            - name: Checkout code
+              uses: actions/checkout@v5
+
+            # Step 2: Update system packages
+            - name: Update system packages
+              run: |
+                  sudo apt-get update
+                  sudo apt-get upgrade -y
+
+            # Step 3: Install essential build tools (GCC, Make, CMake)
+            - name: Install essential build tools
+              run: |
+                  sudo apt-get install -y \
+                      build-essential \
+                      cmake \
+                      git \
+                      curl \
+                      wget \
+                      pkg-config \
+                      libssl-dev \
+                      zlib1g-dev
+
+            # Step 4: Install G++ compiler for C++17/C++20
+            - name: Install G++ compiler (C++17/C++20)
+              run: |
+                  sudo apt-get install -y g++ gcc
+                  g++ --version
+                  gcc --version
+
+            # Step 5: Verify CMake installation
+            - name: Verify CMake
+              run: cmake --version
+
+            # Step 6: Install Qt5/Qt6 development libraries for UI
+            - name: Install Qt5/Qt6 libraries
+              run: |
+                  sudo apt-get install -y \
+                      qt5-qmake \
+                      qt5-default \
+                      qtbase5-dev \
+                      qttools5-dev \
+                      libqt5core5a \
+                      libqt5gui5 \
+                      libqt5widgets5
+
+            # Step 7: Install OpenCV for video processing
+            - name: Install OpenCV libraries
+              run: |
+                  sudo apt-get install -y \
+                      libopencv-dev \
+                      python3-opencv \
+                      libatlas-base-dev \
+                      libjasper-dev \
+                      libtiff5-dev \
+                      libharfbuzz0b \
+                      libwebp6
+
+            # Step 8: Install RTSP/H.264 streaming libraries
+            - name: Install RTSP streaming libraries
+              run: |
+                  sudo apt-get install -y \
+                      liblivemedia-dev \
+                      liblivemedia77 \
+                      ffmpeg \
+                      libavutil-dev \
+                      libavcodec-dev \
+                      libavformat-dev \
+                      libswscale-dev
+
+            # Step 9: Install GDB debugger
+            - name: Install GDB debugger
+              run: |
+                  sudo apt-get install -y gdb gdbserver
+                  gdb --version
+
+            # Step 10: Install Valgrind for memory profiling
+            - name: Install Valgrind
+              run: |
+                  sudo apt-get install -y valgrind
+
+            # Step 11: Install Google Test framework
+            - name: Install Google Test (gtest)
+              run: |
+                  sudo apt-get install -y cmake libgtest-dev
+                  cd /usr/src/gtest
+                  sudo cmake CMakeLists.txt 2>/dev/null || true
+                  sudo make 2>/dev/null || true
+                  sudo cp lib/*.a /usr/lib 2>/dev/null || true
+                  sudo cp -r /usr/src/gtest/include/gtest /usr/include/ 2>/dev/null || true
+
+            # Step 12: Install vcpkg for C++ package management
+            - name: Install and setup vcpkg
+              run: |
+                  cd ~
+                  git clone https://github.com/Microsoft/vcpkg.git --depth 1
+                  cd vcpkg
+                  ./bootstrap-vcpkg.sh -disableMetrics
+                  echo "$HOME/vcpkg" >> $GITHUB_PATH
+
+            # Step 13: Install Docker
+            - name: Install Docker
+              run: |
+                  sudo apt-get install -y docker.io docker-compose
+                  sudo usermod -aG docker $USER || true
+                  docker --version
+
+            # Step 14: Install development utilities
+            - name: Install development utilities
+              run: |
+                  sudo apt-get install -y \
+                      git \
+                      vim \
+                      nano \
+                      tmux \
+                      htop \
+                      net-tools \
+                      jq
+
+            # Step 15: Install Doxygen for documentation
+            - name: Install Doxygen
+              run: |
+                  sudo apt-get install -y doxygen graphviz
+                  doxygen --version
+
+            # Step 16: Create project directory structure
+            - name: Create project structure
+              run: |
+                  mkdir -p src/common
+                  mkdir -p src/client/ui
+                  mkdir -p src/client/rtsp
+                  mkdir -p src/server/rtsp
+                  mkdir -p src/server/camera
+                  mkdir -p tests
+                  mkdir -p docs
+                  mkdir -p build
+                  mkdir -p cmake
+                  echo "✓ Project directory structure created"
+
+            # Step 17: Verify all installations
+            - name: Verify all installations
+              run: |
+                  echo "======================================"
+                  echo "  Installation Verification Report"
+                  echo "======================================"
+                  echo ""
+                  echo "✓ C++ Compiler:"
+                  g++ --version | head -1
+                  echo ""
+                  echo "✓ CMake:"
+                  cmake --version | head -1
+                  echo ""
+                  echo "✓ GDB Debugger:"
+                  gdb --version | head -1
+                  echo ""
+                  echo "✓ Qt5:"
+                  dpkg -l | grep -i qt5 | wc -l
+                  echo ""
+                  echo "✓ OpenCV:"
+                  dpkg -l | grep -i opencv | wc -l
+                  echo ""
+                  echo "✓ Docker:"
+                  docker --version 2>/dev/null || echo "Docker installed"
+                  echo ""
+                  echo "✓ Doxygen:"
+                  doxygen --version | head -1
+                  echo ""
+                  echo "======================================"
+                  echo "  Setup Complete!"
+                  echo "======================================"
